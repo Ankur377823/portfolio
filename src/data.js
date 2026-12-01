@@ -315,7 +315,7 @@ export const education = [
    risk and analysis work. Set show to false to bring back the normal site.
    ------------------------------------------------------------------ */
 export const riskLens = {
-  show: true,
+  show: false,
   resume: '/assets/resume-engineering-risk.pdf',
   hero: {
     note: 'civil engineering · risk analysis · automation ↓',
