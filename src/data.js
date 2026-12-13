@@ -18,7 +18,7 @@ export const profile = {
 };
 
 const baseAbout = [
-  "I'm a final-year B.Tech student at NIT Calicut. This summer (May–July 2026) I interned as a software engineer at Wingback Security, working on security for AI coding agents.",
+  "I'm a final-year B.Tech student at NIT Calicut. From June to November 2026 I interned as a software engineer at Wingback, an AI security platform, working on LLM guardrails and security for AI coding agents.",
   'On the side I built and still run Job Bot, a live AI job-application platform that 20 people use. I work mainly in Python, FastAPI and SQL, and I use Claude Code and Cursor every day.',
   'What I care about most is building tools and automations that people actually use.',
 ];
@@ -249,14 +249,14 @@ const baseExperience = [
   {
     role: 'Software Engineering Intern (AI Security)',
     org: 'Wingback Security',
-    when: 'May 2026 – July 2026',
+    when: 'June 2026 – Nov 2026',
     points: [
-      ['AI coding-agent security', 'Built discovery for AI coding agents (Copilot, Cursor, Codex, Devin, Windsurf, Gemini CLI, Trae) on macOS and Windows, then added enforcement hooks that turned a detect-only agent into one that blocks risky actions.'],
-      ['5 LLM providers end to end', 'Integrated xAI Grok, DeepSeek, Kimi, Baseten and Fireworks AI across the AI gateway, model catalog, red-team scanner and onboarding UI, with a live "Test API Key" check.'],
-      ['Security fixes', 'Closed a cross-tenant Slack OAuth forgery with HMAC-signed state tokens, and stopped the AI gateway from echoing user input in error responses.'],
-      ['Testing + releases', 'Built the endpoint-agent E2E suite with CI (mocked on PRs, nightly on the live cluster) and ran PoC releases on AWS EKS with Helm.'],
+      ['Databricks integration', 'Built the Databricks Unity Gateway integration end to end (10 PRs): an OAuth machine-to-machine token endpoint and a guardrail evaluator that lets Databricks allow or block LLM requests and responses.'],
+      ['5 LLM providers end to end', 'Added Kimi, DeepSeek, Baseten, Fireworks AI and xAI Grok to the AI gateway, covering the proxy, model catalog, credential testing, red-team scanner, onboarding UI and docs.'],
+      ['AI coding-agent security', 'Extended the endpoint security sensor to discover and enforce policy on 6 AI coding agents (GitHub Copilot, Cursor, Codex, Devin, Hermes, OpenClaw), including MCP servers, plugins and risky settings.'],
+      ['Detection + testing', 'Hardened prompt-injection detection against obfuscation and delimiter bypasses, and built an end-to-end test suite for the endpoint agent with CI.'],
     ],
-    tags: ['Go', 'Python', 'TypeScript', 'AI Security', 'Red Teaming', 'AWS EKS', 'Helm'],
+    tags: ['Python', 'Go', 'OAuth', 'LLM Guardrails', 'AI Security', 'Red Teaming', 'CI'],
     note: 'favourite bug: a Slack OAuth flow one customer could forge for another',
   },
   {
@@ -289,8 +289,8 @@ const baseMilestones = [
 ];
 
 const baseSkills = [
-  { group: 'languages', items: ['Python', 'C++', 'SQL'] },
-  { group: 'backend + web', items: ['FastAPI', 'React', 'Pydantic', 'SQLAlchemy', 'Pytest', 'Playwright', 'Chrome Extensions'] },
+  { group: 'languages', items: ['Python', 'Go', 'SQL', 'C++'] },
+  { group: 'backend + web', items: ['FastAPI', 'REST APIs', 'gRPC', 'OAuth', 'React', 'Pydantic', 'SQLAlchemy', 'Pytest', 'Playwright', 'Chrome Extensions'] },
   { group: 'AI + ML', items: ['PyTorch', 'Scikit-Learn', 'YOLO (Ultralytics)', 'OpenCV', 'ONNX Runtime', 'Gemini API', 'OpenAI API', 'NumPy', 'Pandas'] },
   { group: 'databases', items: ['PostgreSQL', 'MongoDB', 'Redis', 'SQLite'] },
   { group: 'devops + daily tools', items: ['Docker', 'Microsoft Azure', 'Prometheus', 'Grafana', 'Git', 'Linux', 'Claude Code', 'Cursor'] },
