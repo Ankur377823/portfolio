@@ -217,7 +217,7 @@ section { margin-top: 120px; position: relative; }
 /* ---------- skills ---------- */
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin-top: 28px; }
 .skill { background: rgba(255,255,255,.8); border: 1.5px solid var(--ink); padding: 16px 18px; box-shadow: 3px 3px 0 var(--ink); }
-.skill h4 { font-size: 28px; color: var(--red); font-weight: 700; line-height: 1; }
+.skill h3 { font-size: 28px; color: var(--red); font-weight: 700; line-height: 1; }
 .skill ul { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 10px; line-height: 1.7; }
 .skill li:not(:last-child)::after { content: '·'; margin: 0 8px; color: var(--soft); }
 
@@ -371,3 +371,4 @@ section { margin-top: 120px; position: relative; }
   .sticky { width: 240px; }
 }
 .risk__note { display: block; margin-top: 26px; }
+.polaroid picture { display: block; }

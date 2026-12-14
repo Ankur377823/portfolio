@@ -35,4 +35,4 @@ Then open http://localhost:5173. `npm run build` writes the production site to `
 | `src/components/Sections.jsx` | About, Experience, Milestones, Skills, Education |
 | `src/components/Contact.jsx` | Contact details and the Web3Forms contact form |
 | `src/styles.css` | Styles |
-| `public/assets/` | Profile photo and resume |
+| `public/assets/` | Profile photo (with resized WebP/JPEG copies), link-preview card and resume |

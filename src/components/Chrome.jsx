@@ -43,7 +43,7 @@ export function Header({ active }) {
 
   return (
     <header className="header">
-      <a href="#top" className="hand header__logo" aria-label="Back to top">
+      <a href="#top" className="hand header__logo" aria-label="Ankur's notebook, back to top">
         Ankur's notebook
       </a>
       <nav className="header__nav mono" aria-label="Sections">

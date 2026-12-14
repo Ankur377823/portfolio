@@ -141,7 +141,7 @@ export function Tools() {
             delay={i * 0.07}
             whileHover={{ rotate: i % 2 ? 0.8 : -0.8, y: -3 }}
           >
-            <h4 className="hand">{s.group}</h4>
+            <h3 className="hand">{s.group}</h3>
             <ul className="mono">
               {s.items.map((it) => (
                 <li key={it}>{it}</li>

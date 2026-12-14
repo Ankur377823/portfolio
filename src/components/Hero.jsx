@@ -39,7 +39,18 @@ function Polaroid() {
         animate={{ scaleX: 1 }}
         transition={{ duration: 0.4, delay: 1.1, ease }}
       />
-      <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="900" height="1080" />
+      <picture>
+        <source type="image/webp" srcSet="/assets/profile_photo-360.webp 360w, /assets/profile_photo-600.webp 600w" sizes="(max-width: 640px) 60vw, 240px" />
+        <img
+          src="/assets/profile_photo-600.jpg"
+          srcSet="/assets/profile_photo-360.jpg 360w, /assets/profile_photo-600.jpg 600w"
+          sizes="(max-width: 640px) 60vw, 240px"
+          alt={`Portrait of ${profile.name}`}
+          width="600"
+          height="720"
+          fetchpriority="high"
+        />
+      </picture>
       <figcaption className="hand">me, 2026</figcaption>
     </m.figure>
   );
@@ -76,24 +87,24 @@ export default function Hero() {
             p. 0 — who's this
           </m.span>
           <Name />
-          <Note size="clamp(22px, 3vw, 28px)" delay={0.7} className="hero__note">
+          <Note size="clamp(22px, 3vw, 28px)" delay={0.4} className="hero__note">
             {copy.heroNote || `${profile.role.toLowerCase()} — ${profile.focus} ↓`}
           </Note>
           <m.p
             className="hero__lede"
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9, ease }}
+            transition={{ duration: 0.6, delay: 0.3, ease }}
           >
             {copy.heroLede ? (
               <>
-                {copy.heroLede[0]} <Circled delay={1.6}>{copy.heroLede[1]}</Circled>
+                {copy.heroLede[0]} <Circled delay={1.1}>{copy.heroLede[1]}</Circled>
                 {copy.heroLede[2]}
               </>
             ) : (
               <>
                 I build backend systems, AI automation and machine learning pipelines that{' '}
-                <Circled delay={1.6}>run in production</Circled>. Right now I'm finishing my B.Tech at NIT
+                <Circled delay={1.1}>run in production</Circled>. Right now I'm finishing my B.Tech at NIT
                 Calicut, fresh off a software engineering internship at Wingback.
               </>
             )}
@@ -102,7 +113,7 @@ export default function Hero() {
             className="hero__actions"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.1, ease }}
+            transition={{ duration: 0.6, delay: 0.5, ease }}
           >
             <a className="btn btn--ink" href="#contact">
               write to me
