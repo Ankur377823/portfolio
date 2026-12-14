@@ -18,7 +18,7 @@ export const profile = {
 };
 
 const baseAbout = [
-  "I'm a final-year B.Tech student at NIT Calicut. From June to November 2026 I was a software engineering intern at Wingback, an AI security platform, where I built the Databricks Unity Gateway integration, added 5 LLM providers to the AI gateway and extended policy enforcement to 6 AI coding agents.",
+  "I'm a final-year B.Tech student at NIT Calicut. From June to November 2026 I was a software engineering intern at Wingback, an AI security platform.",
   'On the side I built and still run Job Bot, a live AI job-application platform that 20 people use. I work mainly in Python, FastAPI and SQL, and I use Claude Code and Cursor every day.',
   'What I care about most is building tools and automations that people actually use.',
 ];
@@ -129,15 +129,14 @@ const baseProjects = [
     subtitle: 'cited document Q&A',
     kind: 'retrieval-augmented generation · open source',
     summary:
-      'Multi-user document Q&A that fuses OpenAI embeddings with BM25 keyword search and answers with citations an LLM judge checks.',
+      'Document Q&A that fuses embeddings with BM25 search and answers with checked citations.',
     diagram: {
       rows: [['query', 'dense + BM25', '*RRF fuse', 're-rank 40 → 5', 'verified answer']],
       note: null,
     },
     bullets: [
-      'Re-ranks 40 candidates to the top 5 before answering',
-      'Refuses to answer when retrieval confidence is low',
-      'JWT auth, per-user PostgreSQL isolation, 71 tests (83% coverage), CI',
+      'Re-ranks 40 candidates to the top 5; refuses when unsure',
+      'JWT auth, per-user isolation, 71 tests (83% coverage)',
     ],
     tags: ['Python', 'FastAPI', 'OpenAI API', 'BM25', 'PostgreSQL', 'JWT', 'Docker'],
     links: [{ label: 'code', href: 'https://github.com/Ankur377823/hybrid-rag-search' }],
@@ -166,7 +165,7 @@ const baseProjects = [
     kind: 'AI security + red-teaming',
     live: true,
     summary:
-      'Runs injection, jailbreak and PII-leak prompts against live Botpress bots and records each response, latency and result as a finding.',
+      'Tests live Botpress bots with injection, jailbreak and PII-leak prompts and logs each finding.',
     diagram: { rows: [['attack battery', '*async Chat API client', 'live Botpress bot', 'verdict → SQLite']], note: null },
     tags: ['Python', 'FastAPI', 'Botpress Cloud', 'SQLite', 'Pytest'],
     links: [
@@ -252,12 +251,10 @@ const baseExperience = [
     org: 'Wingback (AI security platform) · Remote, US',
     when: 'June 2026 – Nov 2026',
     points: [
-      ['Databricks integration', 'Built the Databricks Unity Gateway integration end to end (10 PRs): an OAuth machine-to-machine token endpoint and a guardrail evaluator that lets Databricks allow or block LLM requests and responses.'],
-      ['5 LLM providers end to end', 'Added Kimi, DeepSeek, Baseten, Fireworks AI and xAI Grok to the AI gateway, covering the proxy, model catalog, credential testing, red-team scanner, onboarding UI and docs.'],
-      ['AI coding-agent security', 'Extended the endpoint security sensor to discover and enforce policy on 6 AI coding agents (GitHub Copilot, Cursor, Codex, Devin, Hermes, OpenClaw), including account attribution, MCP servers, plugins and risky settings.'],
-      ['Skills inventory pipeline', 'Delivered a 9-part pipeline from sensor to ingestor to risk service to admin API to UI, with one finding per skill and full-snapshot retirement of deleted items.'],
-      ['Detection hardening', 'Connected competitor and prompt-injection detection to a text normaliser to stop obfuscation and delimiter bypasses, and fixed the classification of self-harm content.'],
-      ['Testing', 'Built an end-to-end test suite for the endpoint agent (4 PRs): smoke, core and update tests, with a CI workflow.'],
+      ['Databricks integration', 'Built the Databricks Unity Gateway integration end to end (10 PRs) to allow or block LLM traffic.'],
+      ['5 LLM providers', 'Added Kimi, DeepSeek, Baseten, Fireworks AI and xAI Grok to the AI gateway.'],
+      ['AI coding-agent security', 'Extended policy enforcement to 6 AI coding agents, including Copilot, Cursor and Codex.'],
+      ['Pipelines + testing', 'Shipped a 9-part skills inventory pipeline and an end-to-end test suite with CI.'],
     ],
     tags: ['Python', 'Go', 'OAuth', 'LLM Guardrails', 'AI Security', 'Red Teaming', 'CI'],
     note: 'favourite bug: a Slack OAuth flow one customer could forge for another',
