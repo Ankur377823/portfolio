@@ -94,7 +94,7 @@ export default function Hero() {
               <>
                 I build backend systems, AI automation and machine learning pipelines that{' '}
                 <Circled delay={1.6}>run in production</Circled>. Right now I'm finishing my B.Tech at NIT
-                Calicut, fresh off an internship at Wingback Security.
+                Calicut, fresh off a software engineering internship at Wingback.
               </>
             )}
           </m.p>

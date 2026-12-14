@@ -22,7 +22,7 @@ export function About() {
             2027.
           </p>
           <span className="mono muted">last role</span>
-          <p>SWE Intern · Wingback Security · Jun–Nov 2026</p>
+          <p>SWE Intern · Wingback · Jun–Nov 2026</p>
           <span className="mono muted">daily tools</span>
           <p>{copy.aboutTools}</p>
         </Reveal>

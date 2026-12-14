@@ -18,7 +18,7 @@ export const profile = {
 };
 
 const baseAbout = [
-  "I'm a final-year B.Tech student at NIT Calicut. From June to November 2026 I interned as a software engineer at Wingback, an AI security platform, working on LLM guardrails and security for AI coding agents.",
+  "I'm a final-year B.Tech student at NIT Calicut. From June to November 2026 I was a software engineering intern at Wingback, an AI security platform, where I built the Databricks Unity Gateway integration, added 5 LLM providers to the AI gateway and extended policy enforcement to 6 AI coding agents.",
   'On the side I built and still run Job Bot, a live AI job-application platform that 20 people use. I work mainly in Python, FastAPI and SQL, and I use Claude Code and Cursor every day.',
   'What I care about most is building tools and automations that people actually use.',
 ];
@@ -129,25 +129,26 @@ const baseProjects = [
     subtitle: 'cited document Q&A',
     kind: 'retrieval-augmented generation · open source',
     summary:
-      'Document Q&A that searches by meaning and keywords, and answers with citations a second model verifies.',
+      'Multi-user document Q&A that fuses OpenAI embeddings with BM25 keyword search and answers with citations an LLM judge checks.',
     diagram: {
-      rows: [['query', 'dense + BM25', '*RRF fuse', 're-rank top 5', 'verified answer']],
+      rows: [['query', 'dense + BM25', '*RRF fuse', 're-rank 40 → 5', 'verified answer']],
       note: null,
     },
     bullets: [
-      'Says "I don\'t know" when confidence is low',
-      '71 tests at 83% coverage, CI on Python 3.11 and 3.12',
+      'Re-ranks 40 candidates to the top 5 before answering',
+      'Refuses to answer when retrieval confidence is low',
+      'JWT auth, per-user PostgreSQL isolation, 71 tests (83% coverage), CI',
     ],
-    tags: ['Python', 'FastAPI', 'OpenAI API', 'BM25', 'PostgreSQL', 'Docker'],
+    tags: ['Python', 'FastAPI', 'OpenAI API', 'BM25', 'PostgreSQL', 'JWT', 'Docker'],
     links: [{ label: 'code', href: 'https://github.com/Ankur377823/hybrid-rag-search' }],
     caseStudy: {
       stack: ['Python', 'FastAPI', 'OpenAI API', 'BM25', 'Reciprocal Rank Fusion', 'PostgreSQL', 'JWT Auth', 'Docker', 'Render', 'Pytest', 'mypy'],
       problem:
         "Teams want to ask questions of their own documents, but semantic search alone misses exact terms and identifiers, and language models will confidently answer even when the documents don't support the answer.",
       solution:
-        'A multi-user document Q&A platform built with FastAPI, PostgreSQL, and OpenAI. Each question runs two searches, dense embeddings (text-embedding-3-small) and BM25 keywords, and the two ranked lists are fused with Reciprocal Rank Fusion (k = 60). An LLM re-ranker narrows the candidates to the top 5, GPT-4o writes an answer that cites each claim as [N], and a second model checks every citation against its source. Retrieval and citation scores combine into one confidence score; below the threshold the system answers “I don\'t know” instead of guessing.',
+        'A multi-user document Q&A platform built with FastAPI, PostgreSQL, and OpenAI. Each question runs two searches, dense embeddings (text-embedding-3-small) and BM25 keywords, and the two ranked lists are fused with Reciprocal Rank Fusion (k = 60). A re-ranker (an LLM by default, or a cross-encoder) narrows the 40 candidates to the top 5, GPT-4o writes an answer that cites each claim as [N], and a second model checks every citation against its source. Retrieval and citation scores combine into one confidence score; below the threshold the system answers “I don\'t know” instead of guessing.',
       features: [
-        'Hybrid retrieval: dense and BM25 top-20 lists fused with Reciprocal Rank Fusion, avoiding fragile score normalization, then LLM re-ranking to the top 5',
+        'Hybrid retrieval: dense and BM25 top-20 lists fused with Reciprocal Rank Fusion, avoiding fragile score normalization, then 40 candidates re-ranked to the top 5 by an LLM or a cross-encoder',
         'Grounded answers where every claim cites an evidence chunk, checked by an LLM-as-judge and combined into a composite confidence score',
         'Hard “I don\'t know” gate that refuses low-confidence questions before spending generation tokens',
         "Per-user isolation: each document, chunk, and query belongs to a user, and search is filtered to the caller's chunks before the top-K is taken",
@@ -165,7 +166,7 @@ const baseProjects = [
     kind: 'AI security + red-teaming',
     live: true,
     summary:
-      'Attacks live Botpress chatbots with prompt injections, jailbreaks and PII-leak attempts.',
+      'Runs injection, jailbreak and PII-leak prompts against live Botpress bots and records each response, latency and result as a finding.',
     diagram: { rows: [['attack battery', '*async Chat API client', 'live Botpress bot', 'verdict → SQLite']], note: null },
     tags: ['Python', 'FastAPI', 'Botpress Cloud', 'SQLite', 'Pytest'],
     links: [
@@ -181,8 +182,8 @@ const baseProjects = [
       features: [
         'Asynchronous Python client for Botpress Cloud bots with connection handshake checks',
         'Attack batteries covering prompt injection, system-prompt leaks, and PII exfiltration',
-        'Audit history of responses, timings, and vulnerability ratings stored in SQLite',
-        '26 automated tests against a mock Botpress server, covering onboarding, scan runs, and timeouts',
+        'Scan history per bot stored in SQLite, so findings can be reviewed and compared across test runs',
+        '26 pytest tests with a mock Botpress server, covering connection checks, scan runs and timeouts',
       ],
     },
   },
@@ -247,14 +248,16 @@ const baseProjects = [
 
 const baseExperience = [
   {
-    role: 'Software Engineering Intern (AI Security)',
-    org: 'Wingback Security',
+    role: 'Software Engineering Intern',
+    org: 'Wingback (AI security platform) · Remote, US',
     when: 'June 2026 – Nov 2026',
     points: [
       ['Databricks integration', 'Built the Databricks Unity Gateway integration end to end (10 PRs): an OAuth machine-to-machine token endpoint and a guardrail evaluator that lets Databricks allow or block LLM requests and responses.'],
       ['5 LLM providers end to end', 'Added Kimi, DeepSeek, Baseten, Fireworks AI and xAI Grok to the AI gateway, covering the proxy, model catalog, credential testing, red-team scanner, onboarding UI and docs.'],
-      ['AI coding-agent security', 'Extended the endpoint security sensor to discover and enforce policy on 6 AI coding agents (GitHub Copilot, Cursor, Codex, Devin, Hermes, OpenClaw), including MCP servers, plugins and risky settings.'],
-      ['Detection + testing', 'Hardened prompt-injection detection against obfuscation and delimiter bypasses, and built an end-to-end test suite for the endpoint agent with CI.'],
+      ['AI coding-agent security', 'Extended the endpoint security sensor to discover and enforce policy on 6 AI coding agents (GitHub Copilot, Cursor, Codex, Devin, Hermes, OpenClaw), including account attribution, MCP servers, plugins and risky settings.'],
+      ['Skills inventory pipeline', 'Delivered a 9-part pipeline from sensor to ingestor to risk service to admin API to UI, with one finding per skill and full-snapshot retirement of deleted items.'],
+      ['Detection hardening', 'Connected competitor and prompt-injection detection to a text normaliser to stop obfuscation and delimiter bypasses, and fixed the classification of self-harm content.'],
+      ['Testing', 'Built an end-to-end test suite for the endpoint agent (4 PRs): smoke, core and update tests, with a CI workflow.'],
     ],
     tags: ['Python', 'Go', 'OAuth', 'LLM Guardrails', 'AI Security', 'Red Teaming', 'CI'],
     note: 'favourite bug: a Slack OAuth flow one customer could forge for another',
@@ -274,7 +277,7 @@ const baseExperience = [
     org: 'Google Developer Student Club (GDSC), NIT Calicut',
     when: 'Jan 2024 – April 2026',
     points: [
-      [null, 'Worked with student teams to build small machine learning projects for real-world problems.'],
+      [null, 'Built small machine learning projects with student teams.'],
       [null, 'Researched new AI topics such as large language models and computer vision, and presented the findings to the team.'],
     ],
     tags: ['Python', 'Machine Learning', 'Computer Vision', 'LLMs'],
@@ -290,10 +293,10 @@ const baseMilestones = [
 
 const baseSkills = [
   { group: 'languages', items: ['Python', 'Go', 'SQL', 'C++'] },
-  { group: 'backend + web', items: ['FastAPI', 'REST APIs', 'gRPC', 'OAuth', 'React', 'Pydantic', 'SQLAlchemy', 'Pytest', 'Playwright', 'Chrome Extensions'] },
-  { group: 'AI + ML', items: ['PyTorch', 'Scikit-Learn', 'YOLO (Ultralytics)', 'OpenCV', 'ONNX Runtime', 'Gemini API', 'OpenAI API', 'NumPy', 'Pandas'] },
+  { group: 'backend + web', items: ['FastAPI', 'REST APIs', 'gRPC', 'OAuth', 'JWT', 'React', 'Pydantic', 'SQLAlchemy', 'Pytest', 'Playwright', 'Chrome Extensions'] },
+  { group: 'AI + ML', items: ['LLM integrations', 'RAG', 'AI agents', 'PyTorch', 'Scikit-Learn', 'YOLO (Ultralytics)', 'OpenCV', 'ONNX Runtime', 'Gemini API', 'OpenAI API', 'NumPy', 'Pandas'] },
   { group: 'databases', items: ['PostgreSQL', 'MongoDB', 'Redis', 'SQLite'] },
-  { group: 'devops + daily tools', items: ['Docker', 'Microsoft Azure', 'Prometheus', 'Grafana', 'Git', 'Linux', 'Claude Code', 'Cursor'] },
+  { group: 'devops + daily tools', items: ['Docker', 'Microsoft Azure', 'Git', 'CI', 'Prometheus', 'Grafana', 'Linux', 'Claude Code', 'Cursor'] },
 ];
 
 export const education = [
